@@ -1,13 +1,38 @@
-.defaultText {
+/* Task row: 6 rows fill the 336px screen; the pool holds 15 for scrolling. */
+.task-item {
+  height: 56;
+}
+
+.task-bg {
+  x: 8;
+  y: 4;
+  width: 100%-16;
+  height: 100%-8;
+}
+
+.task-text {
+  x: 20;
+  y: 50%+8;
   font-size: 24;
   font-family: System-Regular;
   fill: white;
 }
 
-#background {
+.task-touch {
   width: 100%;
   height: 100%;
+  opacity: 0;
 }
-#taskListContainer {
-  transition: transform 0.1s ease-out;
+
+.empty-text {
+  x: 50%;
+  y: 50%;
+  font-size: 26;
+  font-family: System-Regular;
+  fill: #aaaaaa;
+  text-anchor: middle;
+}
+
+.empty-text-2 {
+  y: 50%+32;
 }

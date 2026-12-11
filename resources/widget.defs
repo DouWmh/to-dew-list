@@ -2,5 +2,15 @@
   <defs>
     <link rel="stylesheet" href="styles.css" />
     <link rel="import" href="/mnt/sysassets/system_widget.defs" />
+    <link rel="import" href="/mnt/sysassets/widgets/baseview_widget.defs" />
+    <link rel="import" href="/mnt/sysassets/widgets/scrollbar.defs" />
+    <link rel="import" href="/mnt/sysassets/widgets/tile_list_widget.defs" />
+
+    <!-- One row of the task list. Must be hidden by default (tile list requirement). -->
+    <symbol id="task-item" href="#tile-list-item" class="task-item" display="none">
+      <rect id="bg" class="task-bg" />
+      <text id="text" class="task-text" text-length="64" />
+      <rect id="touch" class="task-touch" pointer-events="all" />
+    </symbol>
   </defs>
 </svg>
