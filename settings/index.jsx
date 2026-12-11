@@ -1,11 +1,10 @@
 function settingsComponent(props) {
   return (
     <Page>
-      <Section
-        title="Your Grocery List">
+      <Section title="Your tasks">
         <TextInput
-          label="Enter items (comma-separated)"
-          settingsKey="groceryItems"
+          label="Enter tasks (comma-separated)"
+          settingsKey="taskItems"
         />
       </Section>
     </Page>

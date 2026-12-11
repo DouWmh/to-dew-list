@@ -22,13 +22,7 @@
     "defaultLanguage": "en-US"
   },
   "scripts": {
-    "build": "npm run generate-view && fitbit-build && npm run tolog",
-    "generate-view": "node generate-view.js",
-    "install": "fitbit-install",
-    "tolog": "node tolog.js",
+    "build": "fitbit-build",
     "debug": "fitbit"
-  },
-  "dependencies": {
-    "hammerjs": "^2.0.8"
   }
 }

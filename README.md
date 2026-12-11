@@ -1,59 +1,47 @@
-📱 Fitbit To-Do List App
-A simple Fitbit smartwatch app that displays and manages a to-do list synced from your phone. Built using the Fitbit SDK, with gesture support and a colorful, responsive layout.
+# To Dew List
 
-🚀 Features
-✅ Checkmarks for completed tasks
+A to-do list app for Fitbit smartwatches (Versa 3, Sense), built with the Fitbit SDK 6.1.
 
-📱 Phone-to-watch syncing via Companion API
+You type your tasks in the app's settings on your phone; they are sent to the watch, where you tap a task to check or uncheck it.
 
-🖐️ Gesture controls (tap/swipe)
+## Features
 
-🎨 Alternating colored task rows (blue, red, green, yellow)
+- Scrollable list of tasks, with alternating row colors
+- Tap a task to mark it done (✔) or not done (-)
+- Tasks typed in the phone settings (comma-separated) are synced to the watch
+- Task list and done states are saved on the watch and survive restarts
+- When the phone sends a new list, tasks already on the watch keep their done state
 
-🛠 Project Structure
-bash
-Copy
-Edit
-.
-├── app/             # Watch app logic
-├── companion/       # Phone companion code
-├── resources/       # Images, fonts, views
-├── settings/        # Optional app settings UI
-├── package.json     # Project config and dependencies
-└── README.md        # You're here!
-⚙️ Getting Started
-1. Install dependencies
-bash
-Copy
-Edit
+## Project structure
+
+```
+app/          Watch app: task list UI (app/index.js) and storage (app/tasks.js)
+companion/    Phone side: reads the settings and sends tasks to the watch
+settings/     Settings page shown in the Fitbit mobile app
+resources/    Views (index.view, widget.defs), styles and icon
+```
+
+The list uses the SDK's virtual tile list, which handles scrolling and recycles a small pool of rows.
+
+## Getting started
+
+```bash
 npm install
-2. Build the app
-bash
-Copy
-Edit
-fitbit build
-3. (Optional) Install on a device
-bash
-Copy
-Edit
-fitbit install
-🧾 Sample Task Format (Sent from Companion)
-js
-Copy
-Edit
-[
-  { id: 1, title: "Buy milk", done: true },
-  { id: 2, title: "Walk the dog", done: false },
-  { id: 3, title: "Code awesome stuff", done: true }
-]
-🧼 .gitignore
-gitignore
-Copy
-Edit
-node_modules/
-build/
-*.fba
-build-log.txt
-📜 License
-MIT — Free to use and modify.
+npm run build
+```
 
+To run it on the simulator or a watch, start the Fitbit shell and install from there:
+
+```bash
+npm run debug
+# then, in the fitbit$ shell:
+build-and-install
+```
+
+## Message format (companion to watch)
+
+```js
+{ type: "todo-list", titles: ["Buy milk", "Walk the dog"] }
+```
+
+A single message is limited in size, so a very long list is cut from the end to fit.
